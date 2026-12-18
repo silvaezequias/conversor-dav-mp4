@@ -8,7 +8,9 @@ Depois de instalado, é só clicar com o botão direito em um arquivo `.dav` no 
 
 ## Download
 
-Baixe o instalador na página de [Releases](../../releases/latest) e rode `Instalar Conversor DAV para MP4.exe`.
+**[⬇ Baixar o instalador (38,7 MB)](https://github.com/silvaezequias/conversor-dav-mp4/raw/main/download/Instalar%20Conversor%20DAV%20para%20MP4.exe)**
+
+Rode o `Instalar Conversor DAV para MP4.exe` e clique em **Instalar**.
 
 - Não precisa de administrador: instala só para o usuário atual.
 - Já vem com tudo, inclusive o ffmpeg. Não precisa de internet nem de outros programas.
