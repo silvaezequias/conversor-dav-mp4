@@ -485,7 +485,7 @@ namespace DavToMp4
             lblPercent = new Label();
             lblPercent.Location = new Point(S(18), S(36));
             lblPercent.Size = new Size(S(502), S(34));
-            lblPercent.Font = Theme.UiFont(15f, FontStyle.Regular);
+            lblPercent.Font = Theme.UiFont(16f, FontStyle.Bold);
             lblPercent.ForeColor = Theme.Accent;
             lblPercent.Text = "Preparando...";
             Controls.Add(lblPercent);
@@ -539,6 +539,7 @@ namespace DavToMp4
             btnClose.Click += (s, e) => Close();
 
             btnWhats = MakeButton("Enviar no WhatsApp", 140);
+            ((FlatButton)btnWhats).Primary = true;
             btnWhats.Click += (s, e) => SendToWhatsApp();
             btnCopy = MakeButton("Copiar", 76);
             btnCopy.Click += (s, e) => CopyFiles();
@@ -553,11 +554,9 @@ namespace DavToMp4
 
         Button MakeButton(string text, int width)
         {
-            var b = new Button();
+            var b = new FlatButton();
             b.Text = text;
             b.Size = new Size(S(width), S(28));
-            b.FlatStyle = FlatStyle.System;
-            b.UseVisualStyleBackColor = true;
             b.Visible = false;
             footer.Controls.Add(b);
             return b;
@@ -853,7 +852,7 @@ namespace DavToMp4
             lnkErrors.Location = new Point(S(410), S(2));
             lnkErrors.Size = new Size(S(110), S(20));
             lnkErrors.TextAlign = ContentAlignment.TopRight;
-            lnkErrors.LinkColor = Color.FromArgb(196, 43, 28);
+            lnkErrors.LinkColor = Theme.Link;
             lnkErrors.ActiveLinkColor = lnkErrors.LinkColor;
             lnkErrors.LinkClicked += (s, e) => ShowErrors();
             donePanel.Controls.Add(lnkErrors);
@@ -975,7 +974,7 @@ namespace DavToMp4
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                g.Clear(Color.FromArgb(32, 32, 36));
+                g.Clear(Color.FromArgb(20, 20, 20));
                 if (frame != null)
                 {
                     float k = Math.Min(w / (float)frame.Width, h / (float)frame.Height);
@@ -1058,7 +1057,7 @@ namespace DavToMp4
         void ShowHint(string text, bool success)
         {
             lblHint.Text = text;
-            lblHint.ForeColor = success ? Color.FromArgb(16, 124, 16) : Theme.SubText;
+            lblHint.ForeColor = success ? Theme.Text : Theme.SubText;
         }
 
         void StartRename()
@@ -1247,11 +1246,11 @@ namespace DavToMp4
             switch (state)
             {
                 case GState.Paused:
-                    light = Color.FromArgb(255, 248, 214); area = Color.FromArgb(246, 216, 110); line = Color.FromArgb(214, 160, 0); break;
+                    light = Color.FromArgb(243, 243, 243); area = Color.FromArgb(226, 226, 226); line = Color.FromArgb(171, 171, 171); break;
                 case GState.Error:
-                    light = Color.FromArgb(253, 228, 230); area = Color.FromArgb(240, 150, 156); line = Color.FromArgb(200, 30, 40); break;
+                    light = Color.FromArgb(226, 226, 226); area = Color.FromArgb(94, 94, 94); line = Color.Black; break;
                 default:
-                    light = Color.FromArgb(218, 243, 218); area = Color.FromArgb(150, 216, 150); line = Color.FromArgb(6, 176, 37); break;
+                    light = Color.FromArgb(243, 243, 243); area = Color.FromArgb(207, 207, 207); line = Color.Black; break;
             }
 
             float fw = (float)(Math.Max(0, Math.Min(1, fraction)) * w);
@@ -1280,16 +1279,16 @@ namespace DavToMp4
                 {
                     g.SmoothingMode = SmoothingMode.None;
                     float ys = Y(currentSpeed, max, h);
-                    using (var pen = new Pen(Color.FromArgb(70, 70, 70))) g.DrawLine(pen, 1, ys, w - 1, ys);
+                    using (var pen = new Pen(Color.FromArgb(94, 94, 94))) g.DrawLine(pen, 1, ys, w - 1, ys);
                     var size = TextRenderer.MeasureText(SpeedText, Font);
                     int ty = (int)ys - size.Height - 1;
                     if (ty < 2) ty = (int)ys + 2;
-                    TextRenderer.DrawText(g, SpeedText, Font, new Point(w - size.Width - 4, ty), Color.FromArgb(40, 40, 40));
+                    TextRenderer.DrawText(g, SpeedText, Font, new Point(w - size.Width - 4, ty), Color.Black);
                 }
             }
 
             g.SmoothingMode = SmoothingMode.None;
-            using (var pen = new Pen(Color.FromArgb(188, 188, 188))) g.DrawRectangle(pen, 0, 0, w, h);
+            using (var pen = new Pen(Color.FromArgb(226, 226, 226))) g.DrawRectangle(pen, 0, 0, w, h);
         }
 
         static float Y(float speed, float max, int h)

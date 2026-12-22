@@ -129,9 +129,9 @@ namespace DavToMp4
     {
         readonly float scale;
         Label lblBody, lblStatus;
-        ProgressBar bar;
+        FlatProgress bar;
         Panel footer;
-        Button btnInstall, btnCancel, btnDone;
+        FlatButton btnInstall, btnCancel, btnDone;
         Image logo;
         bool busy;
 
@@ -153,7 +153,7 @@ namespace DavToMp4
 
             var title = new Label();
             title.Text = AppInfo.Name;
-            title.Font = Theme.UiFont(15f, FontStyle.Regular);
+            title.Font = Theme.UiFont(16f, FontStyle.Bold);
             title.ForeColor = Theme.Accent;
             title.Location = new Point(S(92), S(22));
             title.Size = new Size(S(390), S(32));
@@ -184,9 +184,9 @@ namespace DavToMp4
             lblStatus.ForeColor = Theme.SubText;
             Controls.Add(lblStatus);
 
-            bar = new ProgressBar();
+            bar = new FlatProgress();
             bar.Location = new Point(S(24), S(232));
-            bar.Size = new Size(S(452), S(18));
+            bar.Size = new Size(S(452), S(6));
             bar.Maximum = 1000;
             bar.Visible = false;
             Controls.Add(bar);
@@ -206,18 +206,18 @@ namespace DavToMp4
             btnCancel = MakeButton("Cancelar", 0);
             btnDone = MakeButton("Concluir", 0);
             btnDone.Visible = false;
+            btnInstall.Primary = btnDone.Primary = true;
             btnInstall.Click += (s, e) => StartInstall();
             btnCancel.Click += (s, e) => Close();
             btnDone.Click += (s, e) => Close();
             AcceptButton = btnInstall;
         }
 
-        Button MakeButton(string text, int slot)
+        FlatButton MakeButton(string text, int slot)
         {
-            var b = new Button();
+            var b = new FlatButton();
             b.Text = text;
             b.Size = new Size(S(96), S(28));
-            b.FlatStyle = FlatStyle.System;
             b.Location = new Point(footer.Width - S(14) - (slot + 1) * b.Width - slot * S(8), (footer.Height - b.Height) / 2);
             footer.Controls.Add(b);
             return b;
