@@ -13,8 +13,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Instalador do Conversor DAV para MP4")]
 [assembly: AssemblyDescription("Instalador do Conversor DAV para MP4")]
 [assembly: AssemblyProduct("Conversor DAV para MP4")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 namespace DavToMp4
 {
@@ -168,7 +168,7 @@ namespace DavToMp4
 
             lblBody = new Label();
             lblBody.Location = new Point(S(24), S(100));
-            lblBody.Size = new Size(S(452), S(100));
+            lblBody.Size = new Size(S(452), S(108));
             lblBody.ForeColor = Theme.Text;
             lblBody.Text =
                 "Este programa adiciona a opção \"" + AppInfo.MenuText + "\" ao clicar com o botão direito " +

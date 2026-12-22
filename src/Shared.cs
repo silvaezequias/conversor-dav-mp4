@@ -10,7 +10,7 @@ namespace DavToMp4
     static class AppInfo
     {
         public const string Name = "Conversor DAV para MP4";
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
         public const string ExeName = "DavToMp4.exe";
         public const string MenuText = "Converter para MP4";
         public const string MenuKey = @"Software\Classes\SystemFileAssociations\.dav\shell\DavToMp4";

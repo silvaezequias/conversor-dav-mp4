@@ -18,8 +18,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Conversor DAV para MP4")]
 [assembly: AssemblyDescription("Conversor DAV para MP4")]
 [assembly: AssemblyProduct("Conversor DAV para MP4")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 namespace DavToMp4
 {
